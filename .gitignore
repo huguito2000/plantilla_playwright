@@ -23,8 +23,14 @@ reports/
 *.swo
 
 # Environment variables
-*.env
+.env*
+etc/.env.qa
+etc/*.env*
+.env.qa
+.env.prod
+
 
 # OS
 .DS_Store
 Thumbs.db
+tmp

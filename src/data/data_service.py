@@ -17,7 +17,6 @@ class DataService:
             json_data = json.load(jsonFile)
         return json_data
 
-
     def get_ramdom_name(self, json_data, gender):
         key_map = ("namesM", "namesF")[gender == "M"]
         name = (json_data[key_map][random.randint(0, len(json_data[key_map]) - 1)]).capitalize()

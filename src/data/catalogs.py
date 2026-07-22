@@ -2,12 +2,10 @@ import logging
 import os
 import random
 import plotly.offline as pyo
-import gspread
 import plotly.graph_objs as go
-import pandas as pd
+
 import datetime
 from datetime import datetime
-from matplotlib.backends.backend_pdf import PdfPages
 from plotly.subplots import make_subplots
 from src.data.data_service import DataService
 
@@ -17,22 +15,18 @@ class Catalogs:
     """
 
     def __init__(self):
-        self.env = {""
+        self.env = {
             "URL": os.getenv("URL"),
             "RESOURCES_DIR": os.getenv("RESOURCES_DIR"),
             "USER": os.getenv("USER"),
             "PASS": os.getenv("PASS"),
-            "EMAIL": os.getenv("EMAIL"),
-            "DN": os.getenv("DN"),
-            "NAME_CARD": os.getenv("NAME_CARD"),
-            "NUM_CARD": os.getenv("NUM_CARD"),
-            "EXPIRATION": os.getenv("EXPIRATION"),
-            "CVV": os.getenv("CVV")
         }
-        self.route = ''
+
         self.data_service = DataService()
 
-    def create_logs(self):
+
+    @staticmethod
+    def create_logs():
         # Crear el directorio de logs si no existe
         log_dir = os.path.join(os.getcwd(), 'tmp', 'logs')
         if not os.path.exists(log_dir):
@@ -69,6 +63,7 @@ class Catalogs:
         """Obtiene la ruta base del proyecto."""
         print("se obtiene la ruta 📍")
         self.route = os.getcwd()
+
         return self.route
 
     def multimedia_files(self, file):
@@ -100,6 +95,27 @@ class Catalogs:
     def data_user(self):
         """Obtiene datos aleatorios de usuario."""
         return self.data_service.data_user()
+
+    def get_random_tel(self, pospago=False):
+        #Se obtiene un numero de telefono aleatoriamente desde la lista del archivo .env
+        if pospago:
+            lista_dn = self.dn_pospago.split(",") if self.dn_pospago else []
+            if lista_dn:
+                numero_tel_pos = random.choice(lista_dn)
+                print(f"El número pospago seleccionado aleatoriamente es: {numero_tel_pos}")
+                return numero_tel_pos
+            else:
+                print("La lista pospago está vacía o la variable DN no existe.")
+                return None
+        else:
+            lista_dn = self.dn_prepago.split(",") if self.dn_prepago else []
+            if lista_dn:
+                numero_tel_pre = random.choice(lista_dn)
+                print(f"El número prepago seleccionado aleatoriamente es: {numero_tel_pre}")
+                return numero_tel_pre
+            else:
+                print("La lista de prepago está vacía o la variable DN no existe.")
+                return None
 
     def get_password(self, name, last_name, second_last_name, birth_date):
         """Genera una contraseña basada en los datos del usuario."""
@@ -185,7 +201,7 @@ class Catalogs:
         # Personalizar el Layout General
         fig.update_layout(
             height=1000,
-            title_text="📊 Reporte de Automatización - Demo Involve RH",
+            title_text="📊 Reporte de Automatización - Demo Bait",
             title_x=0.5,
             showlegend=False,
             xaxis_tickangle=-45,  # Mejora la legibilidad de las etiquetas
@@ -203,7 +219,7 @@ class Catalogs:
 
         # Generar nombre de archivo dinámico y exportar
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        nombre_archivo = f"temp/reports/reporte_involve_{timestamp}.html"
+        nombre_archivo = f"reports/reporte_bait_{timestamp}.html"
 
         print(f"✅ Reporte generado exitosamente en: {nombre_archivo}")
         pyo.plot(fig, filename=nombre_archivo, auto_open=True)
