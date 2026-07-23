@@ -1,6 +1,6 @@
 import logging
 
-from locators.locators_auth import LocatorsAuth as la
+from src.locators.locators_auth import LocatorsAuth as la
 from src.data.catalogs import Catalogs
 from src.page.BasePage import BasePage
 
@@ -18,12 +18,15 @@ class Auth(BasePage):
         self.page = self.open_browser_base(self.url)
 
         #locators login
-        self.email = self.page.get_by_role(la.EMAIL[0], name=la.EMAIL[1])
+        self.email = self.page.locator(la.EMAIL)
 
 
 
     def step_login(self):
         logging.info("Se inicia el login")
+        #Se hace una espera para que la pagina cargue completamente
+        self.page.wait_for_load_state("networkidle")
+        logging.info("Carga de la pagina completada exitosamente")
         self.email.fill("huguito.love@yopmail.com")
 
 

@@ -3,7 +3,7 @@ import os
 from dotenv import load_dotenv
 from playwright.sync_api import sync_playwright, Page
 
-from data.catalogs import Catalogs
+from src.data.catalogs import Catalogs
 
 
 class MultiWrapper:
@@ -101,6 +101,7 @@ class BrowserManager:
 
     def __init__(self, ambiente="qa", browser_type: str = "chromium", headless: bool = False, slow_mo: int = 500,
                  credentials: bool= False):
+        http_credentials = None
         if credentials:
             http_credentials = get_http_credentials(ambiente)
 

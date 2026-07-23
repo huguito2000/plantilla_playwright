@@ -12,7 +12,7 @@ class DataService:
 
     def data_json(self):
         res_dir = self.env["RESOURCES_DIR"]
-        filepath = res_dir if res_dir.endswith("data.json") else os.path.join(res_dir, "data.json")
+        filepath = res_dir if res_dir.endswith("data.jsons") else os.path.join(res_dir, "data.jsons")
         with open(filepath, "r", encoding="utf-8") as jsonFile:
             json_data = json.load(jsonFile)
         return json_data

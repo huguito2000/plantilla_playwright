@@ -1,6 +1,6 @@
 class LocatorsAuth:
 
-    EMAIL = ["textbox", "ejemplo@ejemplo.com"]
+    EMAIL = "input[type=\"email\"]"
     PASSWD = "input[type=\"password\"]"
     OJO = ["button", "visibility"]
     ENTRAR = ["button", "Entrar"]
