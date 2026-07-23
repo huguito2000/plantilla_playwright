@@ -9,7 +9,7 @@ from src.utils.helpers import BrowserManager
 class BasePage:
 
     def __init__(self, ambiente="qa", browser_type: str = "chromium", headless: bool = False,
-                 http_credentials: dict = None):
+                 http_credentials: bool = False):
         """
         Función de utilidad para abrir el navegador y obtener la página.
 
@@ -24,7 +24,7 @@ class BasePage:
         """
 
         self.manager = BrowserManager(ambiente, browser_type=browser_type, headless=headless,
-                                      http_credentials=http_credentials)
+                                      credentials=http_credentials)
         self.page = self.manager.page
 
     def navigate(self, url: str):

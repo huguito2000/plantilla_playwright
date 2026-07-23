@@ -3,6 +3,8 @@ import os
 from dotenv import load_dotenv
 from playwright.sync_api import sync_playwright, Page
 
+from data.catalogs import Catalogs
+
 
 class MultiWrapper:
     """
@@ -98,7 +100,10 @@ class BrowserManager:
     """
 
     def __init__(self, ambiente="qa", browser_type: str = "chromium", headless: bool = False, slow_mo: int = 500,
-                 http_credentials: dict = None):
+                 credentials: bool= False):
+        if credentials:
+            http_credentials = get_http_credentials(ambiente)
+
         enviroment_test(ambiente)
         logging.info(f"Iniciando Playwright y lanzando el navegador: {browser_type}")
         self._playwright = sync_playwright().start()
@@ -179,3 +184,15 @@ def enviroment_test(ambiente="qa"):
         if os.path.exists(fallback_path):
             logging.info(f"Cargando ambiente de fallback (qa) desde: {fallback_path}")
             load_dotenv(fallback_path)
+
+def get_http_credentials(ambiente="qa"):
+    """Se obtienen las credencias en caso de que el explorador las necesite"""
+    logging.info(f"Generando las http credentials del ambiente: {ambiente}")
+    enviroment_test(ambiente)
+    catalogos = Catalogs()
+
+    http_creds = {
+        "username": catalogos.env["HTTP_USER"],
+        "password": catalogos.env["HTTP_PASS"]
+    }
+    return http_creds

@@ -18,8 +18,8 @@ class Catalogs:
         self.env = {
             "URL": os.getenv("URL"),
             "RESOURCES_DIR": os.getenv("RESOURCES_DIR"),
-            "USER": os.getenv("USER"),
-            "PASS": os.getenv("PASS"),
+            "HTTP_USER": os.getenv("HTTP_USER"),
+            "HTTP_PASS": os.getenv("HTTP_PASS"),
         }
 
         self.data_service = DataService()
